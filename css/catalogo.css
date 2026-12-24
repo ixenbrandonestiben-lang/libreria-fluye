@@ -1,0 +1,75 @@
+.pagina-catalogo {
+  display: block;
+  height: auto;
+  min-height: 100dvh;
+}
+
+#catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.25rem;
+  max-width: 60rem;
+  margin: 1.5rem auto;
+}
+
+h1 {
+  text-align: center;
+}
+
+article,
+dialog {
+  display: none;
+  padding: 1rem;
+  color: var(--crema);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 1.5rem;
+}
+
+article,
+dialog[open] {
+  display: grid;
+  gap: 0.6rem;
+}
+
+dialog {
+  width: min(92vw, 26rem);
+  margin: auto;
+  background: rgba(20, 16, 18, 0.85);
+}
+
+article img,
+#foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+#miniaturas {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.mini {
+  margin: 0;
+  padding: 0;
+  background: none;
+  animation: none;
+}
+
+.mini::after {
+  display: none;
+}
+
+.mini img {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+}
+
+ul {
+  padding-left: 1.2rem;
+}
