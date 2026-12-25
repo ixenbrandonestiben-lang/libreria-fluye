@@ -1,50 +1,48 @@
-// Foto de relleno. Cámbiala por rutas reales, por ejemplo '../img/cuaderno-frente.webp'
-const relleno = (texto) =>
+// Imagen de relleno. Luego será una ruta real, por ejemplo '../img/producto1-inicial.webp'
+const relleno = (texto, ancho, alto) =>
   'data:image/svg+xml,' + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 3"><rect width="4" height="3" fill="#6e1f32"/><text x="2" y="1.65" font-size=".4" text-anchor="middle" fill="#f2d589">${texto}</text></svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="${alto}"><rect width="100%" height="100%" fill="#6e1f32"/><text x="50%" y="52%" font-size="28" text-anchor="middle" fill="#f2d589">${texto}</text></svg>`
   );
 
-// Producto de ejemplo. Después vendrá de MySQL
-const productos = [
-  {
-    nombre: 'Cuaderno universitario',
-    precio: 18.5,
-    fotos: ['Frente', 'Lado', 'Atrás', 'Detalle'].map(relleno),
-    specs: { Marca: 'Ejemplo', Hojas: '100', Medidas: '21 × 27 cm', Existencias: '25' }
-  }
-];
+// 12 productos de ejemplo. Después vendrán de MySQL
+const productos = Array.from({ length: 12 }, (_, i) => ({
+  nombre: `Producto ${i + 1}`,
+  descripcion: 'Descripción del producto.',
+  inicial: relleno(`producto ${i + 1}`, 400, 300),
+  perfiles: Array.from({ length: 6 }, (_, j) => relleno(`perfil ${j + 1}`, 240, 360))
+}));
 
-const $ = (id) => document.getElementById(id);
+const contenedor = document.getElementById('catalogo');
 
-function abrir(producto) {
-  const foto = $('foto');
-  foto.src = producto.fotos[0];
-  foto.alt = producto.nombre;
-  $('nombre').textContent = producto.nombre;
-  $('specs').replaceChildren(...Object.entries(producto.specs).map(([clave, valor]) => {
-    const li = document.createElement('li');
-    li.textContent = `${clave}: ${valor}`;
-    return li;
-  }));
-  $('miniaturas').replaceChildren(...producto.fotos.map((ruta, i) => {
-    const boton = document.createElement('button');
-    boton.className = 'mini';
-    boton.innerHTML = `<img src="${ruta}" alt="Vista ${i + 1}">`;
-    boton.onclick = () => (foto.src = ruta);
-    return boton;
-  }));
-  $('detalle').showModal();
+const lista = () => `
+  <h1 class="burbuja">catálogo.</h1>
+  <div class="rejilla">
+    ${productos.map((p, i) => `
+      <a class="tarjeta" href="#producto-${i + 1}">
+        <img src="${p.inicial}" alt="${p.nombre}">
+      </a>`).join('')}
+  </div>`;
+
+const detalle = (p) => `
+  <a class="volver" href="#catalogo">← catálogo</a>
+  <div class="cabecera">
+    <div class="tarjeta texto">
+      <h2>${p.nombre}</h2>
+      <p>${p.descripcion}</p>
+    </div>
+    <div class="tarjeta"><img src="${p.inicial}" alt="${p.nombre}, imagen inicial"></div>
+  </div>
+  <div class="perfiles">
+    ${p.perfiles.map((ruta, i) => `
+      <div class="tarjeta"><img src="${ruta}" alt="${p.nombre}, perfil ${i + 1}"></div>`).join('')}
+  </div>`;
+
+// La dirección (#producto-3) decide qué pantalla se muestra
+function mostrar() {
+  const producto = productos[Number(location.hash.replace('#producto-', '')) - 1];
+  contenedor.innerHTML = producto ? detalle(producto) : lista();
+  scrollTo(0, 0);
 }
 
-productos.forEach((producto) => {
-  const tarjeta = document.createElement('article');
-  tarjeta.innerHTML = `
-    <img src="${producto.fotos[0]}" alt="${producto.nombre}">
-    <h2>${producto.nombre}</h2>
-    <p>Q${producto.precio.toFixed(2)}</p>
-    <button>Ver detalles</button>`;
-  tarjeta.querySelector('button').onclick = () => abrir(producto);
-  $('catalogo').append(tarjeta);
-});
-
-$('cerrar').onclick = () => $('detalle').close();
+addEventListener('hashchange', mostrar);
+mostrar();

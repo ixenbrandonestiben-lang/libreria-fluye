@@ -5,71 +5,78 @@
 }
 
 #catalogo {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.burbuja {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
-  gap: 1.25rem;
-  max-width: 60rem;
-  margin: 1.5rem auto;
+  place-items: center;
+  width: 11rem;
+  height: 9rem;
+  margin: 0 auto 2rem;
+  background: var(--vino);
+  border-radius: 50%;
+  animation: gota 7s ease-in-out infinite alternate;
 }
 
-h1 {
-  text-align: center;
+@keyframes gota {
+  to { border-radius: 42% 58% 55% 45% / 55% 45% 55% 45%; }
 }
 
-article,
-dialog {
-  display: none;
-  padding: 1rem;
-  color: var(--crema);
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.tarjeta {
+  display: block;
+  overflow: hidden;
+  color: inherit;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 1.5rem;
+  border-radius: 1.2rem;
+  transition: border-radius 0.6s, transform 0.5s;
 }
 
-article,
-dialog[open] {
-  display: grid;
-  gap: 0.6rem;
+.tarjeta:hover,
+a.tarjeta:focus-visible {
+  transform: translateY(-4px);
+  border-radius: 2.6rem 1rem 2.4rem 1.2rem;
 }
 
-dialog {
-  width: min(92vw, 26rem);
-  margin: auto;
-  background: rgba(20, 16, 18, 0.85);
-}
-
-article img,
-#foto {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 1rem;
-}
-
-#miniaturas {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.5rem;
-}
-
-.mini {
-  margin: 0;
-  padding: 0;
-  background: none;
-  animation: none;
-}
-
-.mini::after {
-  display: none;
-}
-
-.mini img {
+.tarjeta img {
   display: block;
   width: 100%;
-  border-radius: 0.5rem;
+  height: 100%;
+  object-fit: cover;
 }
 
-ul {
-  padding-left: 1.2rem;
+.volver {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.cabecera {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.texto {
+  padding: 1rem;
+}
+
+.perfiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burbuja { animation: none; }
 }
